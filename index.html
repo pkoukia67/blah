@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Other Angle – Where common sense meets a new angle.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0F0F0F;
+      --surface: #1A1A1A;
+      --border: #2A2A2A;
+      --orange: #FF6B1A;
+      --orange-dim: rgba(255, 107, 26, 0.12);
+      --text: #F0EDE8;
+      --text-muted: #888;
+      --text-dim: #555;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 64px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15,15,15,0.92);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-logo span { color: var(--orange); }
+
+    .nav-tagline {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 2.5rem 5rem;
+      margin-top: 64px;
+      overflow: hidden;
+    }
+
+    /* The signature diagonal slash */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      right: -5%;
+      width: 55%;
+      height: 130%;
+      background: var(--orange-dim);
+      transform: skewX(-8deg);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -10%;
+      right: 8%;
+      width: 3px;
+      height: 130%;
+      background: var(--orange);
+      transform: skewX(-8deg);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+
+    .hero-label {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1.4rem;
+      border: 1px solid var(--orange);
+      padding: 0.3rem 0.75rem;
+      border-radius: 2px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--orange);
+    }
+
+    .hero-excerpt {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      line-height: 1.75;
+      max-width: 560px;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-bottom: 2rem;
+    }
+
+    .hero-meta .dot {
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: var(--text-dim);
+    }
+
+    .btn-read {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--orange);
+      color: #0F0F0F;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      padding: 0.75rem 1.6rem;
+      border-radius: 2px;
+      transition: opacity 0.2s;
+    }
+
+    .btn-read:hover { opacity: 0.85; }
+
+    .btn-read svg { transition: transform 0.2s; }
+    .btn-read:hover svg { transform: translateX(3px); }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .section-header .line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── ARTICLES GRID ── */
+    .articles-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 2.5rem 6rem;
+    }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .article-card {
+      background: var(--bg);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+
+    .article-card:hover { background: var(--surface); }
+
+    .card-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .article-card:hover .card-title { color: var(--orange); }
+
+    .card-excerpt {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      font-weight: 300;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    .card-date { letter-spacing: 0.04em; }
+
+    .card-arrow {
+      color: var(--orange);
+      font-size: 1rem;
+      transition: transform 0.2s;
+    }
+
+    .article-card:hover .card-arrow { transform: translateX(4px); }
+
+    /* ── ABOUT ── */
+    .about-section {
+      border-top: 1px solid var(--border);
+      padding: 5rem 2.5rem;
+    }
+
+    .about-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1rem;
+    }
+
+    .about-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .about-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .about-bio {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.85;
+      font-weight: 300;
+    }
+
+    .about-bio strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    footer .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    footer .footer-logo span { color: var(--orange); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 1.25rem; }
+      .hero { padding: 0 1.25rem 3.5rem; min-height: 80vh; }
+      .articles-section { padding: 3rem 0 4rem; }
+      .about-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .about-section { padding: 3rem 1.25rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">The <span>Other</span> Angle</div>
+    <div class="nav-tagline">Where common sense meets a new angle.</div>
+  </nav>
+
+  <!-- HERO — latest article -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-label">Latest</span>
+      <h1 class="hero-title">Nothing Changes on the TTC<br>and GO Transit <em>Isn't Much Better</em></h1>
+      <p class="hero-excerpt">I used to be a daily TTC commuter. For about 15 years, Toronto's transit system was part of my everyday life. Last week, after nearly a decade away, I decided to trust the system again.</p>
+      <div class="hero-meta">
+        <span>Pedram</span>
+        <span class="dot"></span>
+        <span>January 18, 2026</span>
+        <span class="dot"></span>
+        <span>Transit &amp; City Life</span>
+      </div>
+      <a class="btn-read" href="https://pedramblah.wordpress.com/2026/01/18/nothing-changes-on-the-ttc-and-go-transit-isnt-much-better/" target="_blank">
+        Read the article
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ARTICLES -->
+  <section class="articles-section">
+    <div class="section-header">
+      <h2>All Articles</h2>
+      <div class="line"></div>
+    </div>
+
+    <div class="articles-grid">
+
+      <div class="article-card" onclick="window.open('https://pedramblah.wordpress.com/2026/01/18/nothing-changes-on-the-ttc-and-go-transit-isnt-much-better/','_blank')">
+        <div class="card-label">Transit &amp; City Life</div>
+        <div class="card-title">Nothing Changes on the TTC and GO Transit Isn't Much Better</div>
+        <div class="card-excerpt">After nearly a decade away, I decided to trust Toronto's transit system again. Here's what I found.</div>
+        <div class="card-footer">
+          <span class="card-date">Jan 18, 2026</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+
+      <div class="article-card" onclick="window.open('https://pedramblah.wordpress.com/2025/09/29/why-ontario-should-rethink-speed-limits-and-speed-cameras/','_blank')">
+        <div class="card-label">Policy &amp; Roads</div>
+        <div class="card-title">Why Ontario Should Rethink Speed Limits and Speed Cameras</div>
+        <div class="card-excerpt">Ontario's 100 km/h highway limits don't reflect reality. Here's the case for 130 km/h and smarter enforcement.</div>
+        <div class="card-footer">
+          <span class="card-date">Sep 29, 2025</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+
+      <div class="article-card" onclick="window.open('https://pedramblah.wordpress.com/2025/09/29/the-hidden-cost-of-city-growth/','_blank')">
+        <div class="card-label">Urban Growth</div>
+        <div class="card-title">The Hidden Cost of City Growth</div>
+        <div class="card-excerpt">Construction, congestion, and the questions nobody's asking about what city expansion really costs the people who live here.</div>
+        <div class="card-footer">
+          <span class="card-date">Sep 29, 2025</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+
+      <div class="article-card" onclick="window.open('https://pedramblah.wordpress.com/2025/09/29/gas-prices-whats-really-going-on/','_blank')">
+        <div class="card-label">Economy</div>
+        <div class="card-title">Gas Prices: What's Really Going On?</div>
+        <div class="card-excerpt">The first post, and straight to the point: why do gas prices jump for no reason that makes sense to the average person?</div>
+        <div class="card-footer">
+          <span class="card-date">Sep 29, 2025</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section">
+    <div class="about-inner">
+      <div>
+        <div class="about-label">The Voice Behind It</div>
+        <div class="about-name">Pedram</div>
+        <div class="about-sub">Writer &amp; Commentator</div>
+      </div>
+      <div class="about-bio">
+        I explore the stories, issues, and events that shape our world: <strong>politics, the economy, social issues, and everyday life</strong>. My goal is simple: to look at things differently, share my perspective, and spark conversations that go beyond common assumptions.<br><br>
+        Here, you won't just get headlines. You'll get <strong>analysis, opinions, and ideas</strong> from someone who asks the questions most people don't. Think of this as a space to see the world from another angle.
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">The <span>Other</span> Angle</div>
+    <div>© 2026 Pedram · pedram.ca</div>
+  </footer>
+
+</body>
+</html>
