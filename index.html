@@ -466,16 +466,16 @@
     <section class="hero">
       <div class="hero-content">
         <span class="hero-label">Latest</span>
-        <h1 class="hero-title">Nothing Changes on the TTC<br>and GO Transit <em>Isn't Much Better</em></h1>
-        <p class="hero-excerpt">I used to be a daily TTC commuter. For about 15 years, Toronto's transit system was part of my everyday life. Last week, after nearly a decade away, I decided to trust the system again.</p>
+        <h1 class="hero-title">When Your Heroes Sell You Out:<br><em>Athletes, Junk Food, and the World Cup</em></h1>
+        <p class="hero-excerpt">Messi. Ronaldo. Ronaldinho. Athletes who built their bodies through years of elite discipline — selling you chips, soda, and fast food. I have a problem with that.</p>
         <div class="hero-meta">
           <span>Pedram</span>
           <span class="dot"></span>
-          <span>January 18, 2026</span>
+          <span>July 2026</span>
           <span class="dot"></span>
-          <span>Transit &amp; City Life</span>
+          <span>Sports &amp; Culture</span>
         </div>
-        <button class="btn-read" onclick="showArticle('ttc')">
+        <button class="btn-read" onclick="showArticle('heroes')">
           Read the article
           <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
@@ -488,6 +488,16 @@
         <div class="line"></div>
       </div>
       <div class="articles-grid">
+
+        <div class="article-card" onclick="showArticle('heroes')">
+          <div class="card-label">Sports &amp; Culture</div>
+          <div class="card-title">When Your Heroes Sell You Out: Athletes, Junk Food, and the World Cup</div>
+          <div class="card-excerpt">Legends of the game selling chips and soda to the kids who idolize them. The irony nobody talks about.</div>
+          <div class="card-footer">
+            <span class="card-date">Jul 2026</span>
+            <span class="card-arrow">→</span>
+          </div>
+        </div>
 
         <div class="article-card" onclick="showArticle('ttc')">
           <div class="card-label">Transit &amp; City Life</div>
@@ -685,6 +695,43 @@
           <p>So, I'm asking you: what do you think? Would you be willing to join in on something like this? Do you have suggestions on how to organize it better, or ideas on how to get more people involved?</p>
           <p>At the end of the day, we all want the same thing, to make this world a fairer place and to prove to these massive corporations that we are not as naive or powerless as they might think. Change only happens when people come together, and maybe this can be the start of something.</p>
           <p>Thanks for reading, and I'd love to hear your thoughts in the comments.</p>
+        `
+      }
+      heroes: {
+        title: "When Your Heroes Sell You Out: Athletes, Junk Food, and the World Cup",
+        category: "Sports & Culture",
+        date: "July 2026",
+        body: `
+          <p>The World Cup is one of the greatest sporting events on the planet. Billions of people tune in. Families gather around the TV. Kids wear their favorite player's jersey and dream about someday stepping onto that same stage.</p>
+          <p>And then the commercial break hits.</p>
+          <p>Messi smiling next to a bag of Lay's. Ronaldinho living it up in a McDonald's ad. Legends of the game, athletes who built their bodies through years of brutal discipline, sacrifice, and elite nutrition, selling you chips, soda, and fast food.</p>
+          <p>I have a problem with that. Not with the ads themselves. With who's in them.</p>
+          <h3>The Irony Nobody Talks About</h3>
+          <p>These athletes do not eat this food. Not regularly. Not in any way that matches what they're promoting.</p>
+          <p>Messi's dietary transformation under nutritionist Giuliano Poser is well documented. He cut out red meat, processed foods, and sugar specifically to extend his career at the top level. Ronaldo is famously obsessive about his body. Specific sleep cycles. Strict meal plans. The man has spoken publicly about avoiding unhealthy food and drinks more than once.</p>
+          <p>At a UEFA press conference, Ronaldo literally moved Coca-Cola bottles away from himself on camera and held up a bottle of water instead.</p>
+          <p>Yet there he is, somewhere in someone else's ad, standing next to the very thing he pushed away.</p>
+          <p>The message being sent to fans and the truth of how these athletes actually live are two completely different things. And that gap is being sold to you by the most trusted faces in sport.</p>
+          <h3>Who's Really Watching</h3>
+          <p>Here's what bothers me most. It's not the adults who already know better. It's the kids.</p>
+          <p>The ten-year-old who idolizes Messi is not processing the nuance of a commercial contract. He is not sitting there thinking "well, this is just a paid partnership." He's thinking: Messi eats Lay's. I want to be like Messi. I want Lay's.</p>
+          <p>That's not an accident. That is the entire strategy.</p>
+          <p>Brands don't pay hundreds of millions of dollars to feature these athletes because it looks nice. They pay it because young fans don't separate the athlete from the product. The athlete's credibility, their story, their years of hard work, all of it gets transferred onto a bag of chips or a cup of soda in thirty seconds.</p>
+          <p>Families who are actively trying to build healthier lives are sitting down to watch the World Cup together and getting hit with this messaging back to back. Parents trying to explain to their kids why we don't eat fast food every day now have to compete with the most famous soccer player on the planet holding that exact food and smiling about it.</p>
+          <p>That is not a small thing.</p>
+          <h3>I Get Why They Do It</h3>
+          <p>I want to be fair, because this isn't a black and white conversation.</p>
+          <p>The money involved is almost impossible to wrap your head around. A single campaign deal for a top athlete can be worth ten, fifteen, sometimes twenty million dollars. Even for someone who already has generational wealth, that number on a contract is hard to walk away from. When it gets framed as just "showing up and smiling," it doesn't feel like a moral decision in the room. It feels like business.</p>
+          <p>And I'll be honest with myself here too. I've never had that kind of money put in front of me. I don't know what kind of person I would be in that situation. None of us really do until we're actually there. That's worth acknowledging.</p>
+          <p>For younger athletes like Lamine Yamal, who is still a teenager, a lot of this comes down to doing what their management tells them. They haven't had the life experience yet to think through the full weight of what they're putting their name on. That's a different situation than a seasoned legend with nothing left to prove doing the same thing.</p>
+          <h3>But Understanding It Doesn't Make It Right</h3>
+          <p>Here's where I land on this.</p>
+          <p>There is a difference between understanding something and being okay with it. I can see why these athletes take these deals and still believe it's the wrong call.</p>
+          <p>Influence carries responsibility. When you have the eyes of a generation on you, when kids put your face on their bedroom walls, when your name is tied to greatness and discipline and achievement, you become more than just an athlete. You become a standard. And when you sell that standard to a brand that is actively working against the health of the people who look up to you, something real gets damaged.</p>
+          <p>The legends who appear in these ads don't need the money. Not at this stage. Ronaldinho is not doing Lay's ads to secure his family's future. He's doing it because the offer is there, it pays well, and nobody in his circle is pushing back hard enough on the cost of it.</p>
+          <p>That's disappointing. Not because athletes owe us perfection. But because the best of them have always stood for something beyond the game. They've inspired generations not just with what they do on the field, but with what they represent off it. Dedication. Discipline. The idea that if you work hard and take care of your body, you can achieve something extraordinary.</p>
+          <p>When you sell that image to junk food companies, it doesn't just feel like a betrayal of fans. It feels like a betrayal of the very thing that made you worth looking up to in the first place.</p>
+          <p>Stay true to who you are. Or at the very least, be honest about who you've become.</p>
         `
       }
     };
